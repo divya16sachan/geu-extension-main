@@ -1,0 +1,32 @@
+import React from "react";
+import TableError from "../table/TableError";
+import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
+import { FileTextIcon, HomeIcon, WalletIcon } from "lucide-react";
+
+const FeeError = (props) => {
+  return (
+    <div className="w-full">
+      <h2 className="text-primary text-[24px] sm:text-3xl font-bold p-0 my-[16px]">Fee Submissions</h2>
+
+      <Tabs defaultValue="course" className="w-full">
+        <TabsList className="grid h-[36px] grid-cols-3 w-max">
+          <TabsTrigger value="course" className="h-full">
+            <FileTextIcon className="w-4 h-4 mr-2" />
+            Course Fees
+          </TabsTrigger>
+          <TabsTrigger value="hostel" className="h-full">
+            <HomeIcon className="w-4 h-4 mr-2" />
+            Hostel Fees
+          </TabsTrigger>
+          <TabsTrigger value="receipts" className="h-full">
+            <WalletIcon className="w-4 h-4 mr-2" />
+            Receipts Fees
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+      <TableError {...props} className={"px-0 sm:px-0 md:px-0"} />
+    </div>
+  );
+};
+
+export default FeeError;
